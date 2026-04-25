@@ -19,7 +19,7 @@ brew install --cask musicbrainz-picard
 Clone the repo and add it to your PATH:
 
 ```sh
-git clone https://github.com/YOUR_USERNAME/dlaudio.git
+git clone https://github.com/MatthewBrower/dlaudio.git
 chmod +x dlaudio/dlaudio
 export PATH="$PATH:$(pwd)/dlaudio"
 ```
