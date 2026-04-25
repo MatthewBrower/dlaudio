@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#
+# dlaudio - Download audio as MP3 and open in MusicBrainz Picard for tagging
+#
+# Usage: dlaudio <url1> [url2] ...
+#
+# Dependencies: yt-dlp, MusicBrainz Picard
+
+set -euo pipefail
+
+if [[ $# -eq 0 ]]; then
+  echo "Usage: dlaudio <url1> [url2] ..."
+  exit 1
+fi
+
+files=()
+while IFS= read -r f; do
+  files+=("$f")
+done < <(yt-dlp -x --audio-format mp3 --audio-quality 0 --print after_move:filepath -o '%(title)s.%(ext)s' "$@")
+
+if [[ ${#files[@]} -gt 0 ]]; then
+  echo "Opening ${#files[@]} file(s) in MusicBrainz Picard..."
+  open -a "MusicBrainz Picard" "${files[@]}"
+fi
