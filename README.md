@@ -2,33 +2,26 @@
 
 Download audio from YouTube, SoundCloud, etc. as high-quality MP3 and open in [MusicBrainz Picard](https://picard.musicbrainz.org/) for tagging.
 
-## Dependencies
+## Setup
 
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp)
-- [MusicBrainz Picard](https://picard.musicbrainz.org/)
-
-Install on macOS:
+Requires macOS with [Homebrew](https://brew.sh/) installed.
 
 ```sh
+# 1. Install dependencies
 brew install yt-dlp
 brew install --cask musicbrainz-picard
+
+# 2. Clone and install
+git clone https://github.com/MatthewBrower/dlaudio.git ~/Projects/dlaudio
 ```
 
-## Install
-
-Clone the repo and add it to your PATH:
+Then add it to your PATH by putting this in your `~/.zshrc`:
 
 ```sh
-git clone https://github.com/MatthewBrower/dlaudio.git
-chmod +x dlaudio/dlaudio
-export PATH="$PATH:$(pwd)/dlaudio"
+export PATH="$HOME/Projects/dlaudio:$PATH"
 ```
 
-Or copy the script somewhere already on your PATH:
-
-```sh
-cp dlaudio/dlaudio ~/.local/bin/
-```
+Restart your terminal (or run `source ~/.zshrc`) to pick up the change.
 
 ## Usage
 
